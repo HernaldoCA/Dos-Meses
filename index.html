@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dos meses contigo ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ EDITA AQUÍ LOS COLORES SI QUIERES ============ */
+  :root{
+    --rosa:#ff5c8a;
+    --rosa-claro:#ffd1dc;
+    --vino:#8c1c3f;
+    --crema:#fff7f3;
+    --texto:#4a2233;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Quicksand',system-ui,sans-serif;
+    color:var(--texto);
+    background:linear-gradient(180deg,#ffe4ec 0%,var(--crema) 40%,#ffe9ef 100%);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  .script{font-family:'Dancing Script',cursive}
+
+  /* Corazones flotando */
+  #hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .heart{
+    position:absolute;bottom:-40px;color:var(--rosa);opacity:.55;
+    animation:float linear forwards;
+  }
+  @keyframes float{
+    to{transform:translateY(-110vh) rotate(25deg);opacity:0}
+  }
+
+  section{position:relative;z-index:1;padding:80px 22px;max-width:900px;margin:0 auto;text-align:center}
+
+  /* Portada */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .hero .pequeno{letter-spacing:.3em;text-transform:uppercase;font-size:.85rem;color:var(--vino);opacity:.8}
+  .hero h1{font-size:clamp(3.2rem,11vw,6.5rem);color:var(--vino);line-height:1.05;margin:14px 0}
+  .hero p{font-size:1.15rem;max-width:520px}
+  .latido{font-size:4rem;color:var(--rosa);animation:latido 1.2s infinite;margin-bottom:8px}
+  @keyframes latido{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+  .bajar{margin-top:40px;color:var(--vino);text-decoration:none;font-weight:600;animation:rebote 2s infinite}
+  @keyframes rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  h2{font-size:clamp(2.4rem,7vw,3.4rem);color:var(--vino);margin-bottom:28px}
+
+  /* Contador */
+  .contador{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .caja{
+    background:#fff;border-radius:22px;padding:22px 10px;min-width:120px;
+    box-shadow:0 10px 30px rgba(140,28,63,.12);
+  }
+  .caja b{display:block;font-size:2.6rem;color:var(--rosa);font-weight:600;line-height:1}
+  .caja span{font-size:.9rem;text-transform:uppercase;letter-spacing:.12em}
+  .nota{margin-top:22px;font-style:italic;opacity:.85}
+
+  /* Carta */
+  .carta{
+    background:#fffdf8;
+    background-image:repeating-linear-gradient(transparent,transparent 33px,#f3d9df 34px);
+    border-radius:8px;padding:46px 34px;text-align:left;
+    box-shadow:0 18px 40px rgba(140,28,63,.15);
+    position:relative;transform:rotate(-.6deg);
+  }
+  .carta::before{
+    content:"♥";position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    background:var(--rosa);color:#fff;width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;font-size:1.4rem;box-shadow:0 6px 14px rgba(255,92,138,.4)
+  }
+  .carta p{font-family:'Dancing Script',cursive;font-size:1.55rem;line-height:34px;margin-bottom:34px}
+  .carta .firma{text-align:right;margin:0}
+
+  /* Distancia / Pachuca */
+  .mapa{
+    background:#fff;border-radius:26px;padding:34px 20px;
+    box-shadow:0 10px 30px rgba(140,28,63,.12);
+  }
+  .ruta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px auto 26px;max-width:620px}
+  .punto{display:flex;flex-direction:column;align-items:center;font-weight:600;min-width:90px}
+  .punto i{font-style:normal;font-size:2.2rem}
+  .linea{flex:1;height:3px;position:relative;
+    background:repeating-linear-gradient(90deg,var(--rosa) 0 10px,transparent 10px 18px)}
+  .linea .viajero{position:absolute;top:-17px;font-size:1.6rem;animation:viaje 4s ease-in-out infinite}
+  @keyframes viaje{0%{left:0}50%{left:calc(100% - 26px)}100%{left:0}}
+  .pachuca-txt{max-width:600px;margin:0 auto;font-size:1.08rem}
+
+  /* Razones */
+  .razones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .tarjeta{perspective:900px;height:170px;cursor:pointer}
+  .tarjeta .in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+  .tarjeta.volteada .in{transform:rotateY(180deg)}
+  .cara{
+    position:absolute;inset:0;border-radius:20px;display:flex;align-items:center;justify-content:center;
+    padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:0 10px 24px rgba(140,28,63,.13)
+  }
+  .frente{background:linear-gradient(135deg,var(--rosa),#ff8fab);color:#fff;flex-direction:column}
+  .frente b{font-size:2.4rem;font-family:'Dancing Script',cursive}
+  .frente small{opacity:.9}
+  .atras{background:#fff;transform:rotateY(180deg);font-size:1.05rem;font-weight:500}
+
+  /* Sorpresa */
+  .boton{
+    background:var(--vino);color:#fff;border:none;border-radius:50px;
+    padding:18px 38px;font-size:1.15rem;font-family:inherit;font-weight:600;cursor:pointer;
+    box-shadow:0 10px 26px rgba(140,28,63,.35);transition:transform .2s
+  }
+  .boton:hover{transform:scale(1.06)}
+  #sorpresa{
+    max-height:0;overflow:hidden;opacity:0;transition:all 1s ease;
+  }
+  #sorpresa.abierta{max-height:600px;opacity:1;margin-top:34px}
+  #sorpresa .grande{font-size:clamp(2.6rem,9vw,4.4rem);color:var(--rosa)}
+  .estallido{position:fixed;z-index:50;pointer-events:none;font-size:1.6rem;animation:estallar 1.4s ease-out forwards}
+  @keyframes estallar{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+
+  footer{position:relative;z-index:1;text-align:center;padding:30px 20px 50px;font-size:.95rem;opacity:.75}
+
+  .aparece{opacity:0;transform:translateY(30px);transition:all .9s ease}
+  .aparece.visible{opacity:1;transform:none}
+
+  @media (max-width:520px){
+    .caja{min-width:44%}
+    .carta{padding:40px 22px}
+    .carta p{font-size:1.35rem}
+    .punto{min-width:70px;font-size:.9rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .aparece{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<!-- ============ PORTADA ============ -->
+<section class="hero">
+  <div class="latido">♥</div>
+  <div class="pequeno">Feliz aniversario</div>
+  <h1 class="script">Dos meses contigo</h1>
+  <p>Hice esto para ti, mi amor, porque aunque hoy no pueda abrazarte, quería que sintieras lo mucho que te quiero.</p>
+  <a href="#tiempo" class="bajar">Baja despacito ↓</a>
+</section>
+
+<!-- ============ CONTADOR ============ -->
+<section id="tiempo" class="aparece">
+  <h2 class="script">Nuestro tiempo juntos</h2>
+  <div class="contador">
+    <div class="caja"><b id="dias">0</b><span>días</span></div>
+    <div class="caja"><b id="horas">0</b><span>horas</span></div>
+    <div class="caja"><b id="minutos">0</b><span>minutos</span></div>
+    <div class="caja"><b id="segundos">0</b><span>segundos</span></div>
+  </div>
+  <p class="nota">…y quiero que este contador nunca deje de correr.</p>
+</section>
+
+<!-- ============ CARTA (edita el texto a tu gusto) ============ -->
+<section class="aparece">
+  <h2 class="script">Una carta para ti</h2>
+  <div class="carta">
+    <p>Mi amor:</p>
+    <p>Hoy cumplimos dos meses y todavía me sorprende lo bonito que se siente tenerte en mi vida. Hay kilómetros entre nosotros, pero no hay un solo día en que no te sienta cerca.</p>
+    <p>Gracias por cuidarme como lo haces y por estar ahí siempre que te necesito. No hacen falta llamadas largas ni mensajes a cada rato: con saber que cuento contigo, que me apoyas y me cuidas aunque estemos lejos, me basta para sentirte cerquita.</p>
+    <p>Esto apenas empieza, y ya cuento los días para verte.</p>
+    <p class="firma">Con todo mi corazón ♥</p>
+  </div>
+</section>
+
+<!-- ============ PACHUCA / DISTANCIA ============ -->
+<section class="aparece">
+  <h2 class="script">De mí hasta Pachuca</h2>
+  <div class="mapa">
+    <div class="ruta">
+      <div class="punto"><i>🏠</i>Yo</div>
+      <div class="linea"><span class="viajero">💌</span></div>
+      <div class="punto"><i>🕰️</i>Pachuca</div>
+    </div>
+    <p class="pachuca-txt">Dicen que en la Bella Airosa el viento sopla fuerte. Ojalá cada ráfaga te lleve un abrazo mío. Y cuando veas el Reloj Monumental, acuérdate de que aquí alguien también cuenta las horas para estar contigo. Me debes unos pastes, eh 😉</p>
+  </div>
+</section>
+
+<!-- ============ RAZONES ============ -->
+<section class="aparece">
+  <h2 class="script">Algunas razones por las que te quiero</h2>
+  <p style="margin:-14px 0 24px;opacity:.8">Toca cada tarjeta ♥</p>
+  <div class="razones" id="razones"></div>
+</section>
+
+<!-- ============ SORPRESA ============ -->
+<section class="aparece">
+  <h2 class="script">Una última cosa…</h2>
+  <button class="boton" id="btnSorpresa">Toca aquí 💝</button>
+  <div id="sorpresa">
+    <div class="grande script">Te quiero muchísimo</div>
+    <p style="font-size:1.15rem;margin-top:12px">Gracias por estos dos meses. Por todos los que vienen, por el día en que la distancia sea solo un recuerdo, y por ti, que haces que todo valga la pena.</p>
+    <p class="script" style="font-size:2rem;color:var(--vino);margin-top:16px">Feliz 2 meses, mi amor ♥</p>
+  </div>
+</section>
+
+<footer>Hecho con mucho amor, solo para ti ♥</footer>
+
+<script>
+  /* ============ EDITA AQUÍ ============ */
+  // Fecha en que se hicieron novios (año, mes-1, día, hora, minuto). Octubre = 9
+  const INICIO = new Date(2026, 9, 1, 0, 0, 0);
+
+  const RAZONES = [
+    "Lo mucho que me cuidas, aunque no lo digas",
+    "Cómo me escuchas cuando tengo un mal día",
+    "Tu risa, que se me pega",
+    "Que me haces sentir cerca aunque estemos lejos",
+    "Lo bonita que eres, por dentro y por fuera",
+    "Que contigo todo se siente fácil"
+  ];
+  /* ==================================== */
+
+  // Contador
+  const pad = n => String(n).padStart(2,"0");
+  function actualizar(){
+    let s = Math.max(0, Math.floor((Date.now() - INICIO.getTime())/1000));
+    const d = Math.floor(s/86400); s%=86400;
+    const h = Math.floor(s/3600); s%=3600;
+    const m = Math.floor(s/60); s%=60;
+    document.getElementById("dias").textContent = d;
+    document.getElementById("horas").textContent = pad(h);
+    document.getElementById("minutos").textContent = pad(m);
+    document.getElementById("segundos").textContent = pad(s);
+  }
+  actualizar(); setInterval(actualizar,1000);
+
+  // Tarjetas de razones
+  const cont = document.getElementById("razones");
+  RAZONES.forEach((r,i)=>{
+    const t = document.createElement("div");
+    t.className = "tarjeta";
+    t.innerHTML = `<div class="in">
+        <div class="cara frente"><b>#${i+1}</b><small>toca para ver</small></div>
+        <div class="cara atras">${r}</div>
+      </div>`;
+    t.addEventListener("click",()=>t.classList.toggle("volteada"));
+    cont.appendChild(t);
+  });
+
+  // Corazones flotando
+  const capa = document.getElementById("hearts");
+  const simbolos = ["♥","❤","💕","♡"];
+  function corazon(){
+    const c = document.createElement("span");
+    c.className = "heart";
+    c.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+    c.style.left = Math.random()*100 + "vw";
+    c.style.fontSize = (14 + Math.random()*22) + "px";
+    c.style.animationDuration = (7 + Math.random()*7) + "s";
+    capa.appendChild(c);
+    setTimeout(()=>c.remove(),15000);
+  }
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    setInterval(corazon,650);
+  }
+
+  // Aparecer al hacer scroll
+  const obs = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}
+  }),{threshold:.15});
+  document.querySelectorAll(".aparece").forEach(el=>obs.observe(el));
+
+  // Sorpresa
+  document.getElementById("btnSorpresa").addEventListener("click",e=>{
+    document.getElementById("sorpresa").classList.add("abierta");
+    const r = e.target.getBoundingClientRect();
+    for(let i=0;i<30;i++){
+      const s = document.createElement("span");
+      s.className = "estallido";
+      s.textContent = ["💖","💗","💕","❤️"][i%4];
+      s.style.left = (r.left + r.width/2) + "px";
+      s.style.top = (r.top + r.height/2) + "px";
+      const ang = Math.random()*Math.PI*2, dist = 80 + Math.random()*170;
+      s.style.setProperty("--x", Math.cos(ang)*dist + "px");
+      s.style.setProperty("--y", Math.sin(ang)*dist + "px");
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),1500);
+    }
+    e.target.textContent = "Te quiero 💝";
+  });
+</script>
+</body>
+</html>
